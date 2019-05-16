@@ -51,14 +51,16 @@ Your page at `http://localhost:4200` will reload. In your Card template, you can
 
 ## Deploy your project
 
-Cardstack projects can be deployed to any major cloud provider. In this example, we'll use Heroku because it requires minimal configuration and it has a generous free tier that does not require a credit card to use.
+Cardstack projects can be deployed to any major cloud provider. 
+
+Heroku requires minimal configuration and it has a generous free tier that does not require a credit card to use.
 
 If you don't have Heroku already, set up a Heroku account following [these instructions](todo).
 
 Then, to deploy your Card to Heroku, use the following command:
 
 ```
-cardstack deploy --to herku
+cardstack deploy --to heroku
 ```
 
 When it's finished, your app's URL will be shown. Visit it to see your app live!
