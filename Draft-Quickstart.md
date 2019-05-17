@@ -51,7 +51,7 @@ Next, we'll add some data persistence. In this tutorial, we'll create a form inp
 
 Run the following command to generate a Card Schema that uses the postgres plugin:
 
-```
+```sh
 cardstack generate schema --postgres
 ```
 
@@ -85,7 +85,7 @@ Now, let's set up an `input` in the card and a submit button. First, we will cre
 
 Next, we tell the button what to do when clicked. In your `path/to/card.js` file, let's write a function that we can attach to the button.
 
-```
+```js
 @action
 submitGoal() {
   // save this.userEntry to postgres
@@ -94,7 +94,7 @@ submitGoal() {
 
 Now, let's add this form action to the button we made in `path/to/card.hbs`:
 
-```
+```html
 <button onclick={{action 'submitGoal'}}>
     Submit
 </button>
@@ -106,7 +106,7 @@ Visit `http://localhost:4200` in your browser. When you click the button, an API
 
 Once you have made some entries, it's time to display them in the app. Add the following to your `path/to/card.hbs`, below the button:
 
-```hbs
+```html
 <h1>Previous entries</h1>
 <ul>
   {{#each content.formEntries as |entry|}}
@@ -126,15 +126,25 @@ Cardstack projects can be deployed to any major cloud provider. In this tutorial
 
 ### Azure
 
+Azure is a hosting service with broad international support.
+
+If you don't have Azure already, set up an account following [these instructions](#todo).
+
+Then, to deploy your Card to Heroku, use the following command:
+
+```sh
+cardstack deploy --to azure
+```
+
 ### Heroku
 
 Heroku requires minimal configuration and it has a generous free tier that does not require a credit card to use.
 
-If you don't have Heroku already, set up a Heroku account following [these instructions](todo).
+If you don't have Heroku already, set up an account following [these instructions](#todo).
 
 Then, to deploy your Card to Heroku, use the following command:
 
-```
+```sh
 cardstack deploy --to heroku
 ```
 
