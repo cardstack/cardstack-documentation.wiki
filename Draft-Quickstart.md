@@ -120,7 +120,7 @@ Once you have made some entries, it's time to display them in the app. Add the f
 
 Visit `http://localhost:4200` to see your list of favorite locations.
 
-## Deploy your project
+## Deploy your app
 
 Cardstack projects can be deployed to any major cloud provider. In this tutorial, we'll show you how to deploy to Azure or Heroku. Since we didn't add authentication into this app yet, keep in mind that anyone can submit things through your form. To learn about authentication, see the "Learn more" section below.
 
@@ -149,6 +149,20 @@ cardstack deploy --to heroku
 ```
 
 When it's finished, your app's URL will be shown. Visit it to see your app live!
+
+## Share your card by publishing to npm:
+
+npm is one of the places where other developers look to discover open source cards that others have made. Would you like to share your card for others to use?
+
+Follow [these instructions](#todo) to set up your npm account for the first time. Fill out the `package.json` for your project to list yourself as the author, add the GitHub project link, and a short description.
+
+Then, submit your Card to npm:
+
+```sh
+npm publish ...
+```
+
+Visit [npmjs.com](https://npmjs.com) to see the listing for your Card!
 
 ## Learn more
 
