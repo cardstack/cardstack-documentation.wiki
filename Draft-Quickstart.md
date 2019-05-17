@@ -31,7 +31,7 @@ The Hub is the environment where your Card will run.
 cardstack run
 ```
 
-Now you should be able to visit `http://localhost:4200` and see the welcome message:
+Now you can visit `http://localhost:4200` and see the welcome message:
 
 IMAGE
 
@@ -47,11 +47,86 @@ Your page at `http://localhost:4200` will reload. In your Card template, you can
 
 ## Choose a data source
 
-## Use the data in your Card
+Next, we'll add some data persistence. In this tutorial, we'll create a form input whose results will be saved into the postgres database.
+
+Run the following command to generate a Card Schema that uses the postgres plugin:
+
+```
+cardstack generate schema --postgres
+```
+
+You'll see a new Card Schema file, `filename.js`, which has some boilerplate in it to get you started:
+
+```js
+// show boilerplate configured to postgres
+```
+
+Add a formEntry, where we will store user inputs:
+
+```js
+// show adding schema
+```
+
+## Save some data using a Card
+
+Now, let's set up an `input` in the card and a submit button. First, we will create our form.
+
+```html
+<label for="my-input">
+    What is one of your goals today?
+</label>
+
+<input type="text" id="my-input" value={{this.userEntry}}>
+
+<button>
+    Submit
+</button>
+```
+
+Next, we tell the button what to do when clicked. In your `path/to/card.js` file, let's write a function that we can attach to the button.
+
+```
+@action
+submitGoal() {
+  // save this.userEntry to postgres
+}
+```
+
+Now, let's add this form action to the button we made in `path/to/card.hbs`:
+
+```
+<button onclick={{action 'submitGoal'}}>
+    Submit
+</button>
+```
+
+Visit `http://localhost:4200` in your browser. When you click the button, an API request will save the entry to the database!
+
+## Display Card Data
+
+Once you have made some entries, it's time to display them in the app. Add the following to your `path/to/card.hbs`, below the button:
+
+```hbs
+<h1>Previous entries</h1>
+<ul>
+  {{#each content.formEntries as |entry|}}
+     <li>
+        {{entry}}
+     </li> 
+  {{/each}}
+</ul>
+
+```
+
+Visit `http://localhost:4200` to see your goals.
 
 ## Deploy your project
 
-Cardstack projects can be deployed to any major cloud provider. 
+Cardstack projects can be deployed to any major cloud provider. In this tutorial, we'll show you how to deploy to Azure or Heroku. Since we didn't add authentication into this app yet, keep in mind that anyone can submit things through your form. To learn about authentication, see the "Learn more" section below.
+
+### Azure
+
+### Heroku
 
 Heroku requires minimal configuration and it has a generous free tier that does not require a credit card to use.
 
