@@ -73,7 +73,7 @@ Now, let's set up an `input` in the card and a submit button. First, we will cre
 
 ```html
 <label for="my-input">
-    What is one of your goals today?
+    What is one of your favorite locations for photography?
 </label>
 
 <input type="text" id="my-input" value={{this.userEntry}}>
@@ -87,7 +87,7 @@ Next, we tell the button what to do when clicked. In your `path/to/card.js` file
 
 ```js
 @action
-submitGoal() {
+submitLocation() {
   // save this.userEntry to postgres
 }
 ```
@@ -95,7 +95,7 @@ submitGoal() {
 Now, let's add this form action to the button we made in `path/to/card.hbs`:
 
 ```html
-<button onclick={{action 'submitGoal'}}>
+<button onclick={{action 'submitLocation'}}>
     Submit
 </button>
 ```
@@ -118,7 +118,7 @@ Once you have made some entries, it's time to display them in the app. Add the f
 
 ```
 
-Visit `http://localhost:4200` to see your goals.
+Visit `http://localhost:4200` to see your list of favorite locations.
 
 ## Deploy your project
 
