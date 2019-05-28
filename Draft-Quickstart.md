@@ -142,6 +142,10 @@ Once you have made some entries, it's time to display them in the app. Add the f
 
 Visit `http://localhost:4200` to see your list of favorite locations.
 
+## Sharing Cards via Workflow
+
+TODO - show card-to-card interactions
+
 ## Deploy your app
 
 Cardstack projects can be deployed to any major cloud provider. In this tutorial, we'll show you how to deploy to Azure or Heroku. Since we didn't add authentication into this app yet, keep in mind that anyone can submit things through your form. To learn about authentication, see the "Learn more" section below.
