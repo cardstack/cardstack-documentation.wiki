@@ -5,15 +5,17 @@ This Quickstart doesn't work yet. It is an example of the type of experience we 
 ## Quickstart
 
 Welcome to Cardstack! Follow these step-by-step instructions to make your own full-stack project using the Card SDK.
+The result will be an application that has lazy loading, code splitting, intelligent data caching, and some UI components to get you started.
 
 ## Installation
 
-To get started, you will need the following installed on your computer:
+First, you need the following installed on your Mac, Linux, or Windows computer:
 
 - [npm](https://www.npmjs.com/get-npm) or [yarn](https://yarnpkg.com/en/)
 - [Node.js](https://nodejs.org/en/) version 8 or higher
 - [Docker](https://www.docker.com/get-started) - a free container manager
 - Linux and Mac systems should also install [Watchman](https://facebook.github.io/watchman/)
+- If you are developing in a Windows environment, use [Bash](#todo) if you would like to be able to follow this tutorial exactly as written.
 
 Then, install [the Cardstack CLI](#todo):
 
@@ -21,11 +23,24 @@ Then, install [the Cardstack CLI](#todo):
 npm install -g @cardstack/cli
 ```
 
-If you're new to developing in JavaScript, watch [this video](#todo) to see someone setting up their Cardstack developer environment.
+If you're new to tools like npm, watch [this video](#todo) to see someone setting up their Cardstack developer environment.
+
+## Create the project
+
+The Cardstack CLI creates the files you will need:
+
+```sh
+cardstack init my-project-name --tutorial
+cd my-project-name
+```
+
+The `--tutorial` option will install some UI components and a stylesheet for this tutorial, in addition to the regular Card SDK files.
 
 ## Start the Hub
 
 The Hub is the environment where your Card will run.
+Make sure Docker is running by double-clicking on it.
+Then, in the terminal:
 
 ```sh
 cardstack run
@@ -37,22 +52,29 @@ IMAGE
 
 ## Add some static content to a Card
 
-The welcome message you saw is displayed on a Card. Open the file at `path/to/file` and change the markup:
+The welcome message you saw is displayed on a Card. Open the file at `templates/default/isolated.hbs` and change the markup:
 
 ```html
-some markup
+<Tutorial::nav />
+<h1>My first card</h1>
+<p>Some text</p>
 ```
  
-Your page at `http://localhost:4200` will reload. In your Card template, you can write regular HTML or Ember Handlebars.
+In your Card template, you can write regular HTML or Ember Handlebars.
+As you make changes, your page at `http://localhost:4200` will reload.
+
+You should see a navbar UI component and your HTML markup:
+
+IMAGE
 
 ## Choose a data source
 
-Next, we'll add some data persistence. In this tutorial, we'll create a form input whose results will be saved into the postgres database.
+Next, we'll add some data persistence. In this tutorial, we'll create a form that saves results to a Cardstack-generated database.
 
 Run the following command to generate a Card Schema that uses the postgres plugin:
 
 ```sh
-cardstack generate schema --postgres
+cardstack generate schema  --postgres
 ```
 
 You'll see a new Card Schema file, `filename.js`, which has some boilerplate in it to get you started:
