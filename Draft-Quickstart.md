@@ -1,6 +1,6 @@
 _Note, wiki articles are non authoritative, draft content. See the wiki [Home page](https://github.com/cardstack/cardstack-documentation/wiki) for more details._
 
-This Quickstart doesn't work yet. It is an example of the type of experience we could aim to deliver for new developers. When we are closer to having the CLI ready, this can go into a PR. 
+This Quickstart doesn't work yet. It is an example of the type of experience we could aim to deliver for new developers. When we are closer to having the CLI ready, this can go into a PR.
 
 ## Quickstart
 
@@ -25,170 +25,101 @@ npm install -g @cardstack/cli
 
 If you're new to tools like npm, watch [this video](#todo) to see someone setting up their Cardstack developer environment.
 
-## Create the project
+## Start up the backend services
+
+`cardstack start`
+
+This will ensure that the supporting Docker services are running and then start the Cardstack Hub (the standardized backend/server that supports all cards). You only need to run this one time to support all local card development, no matter how many card projects you are working on.
+
+## Create and run your first card
 
 The Cardstack CLI creates the files you will need:
 
 ```sh
-cardstack init my-project-name --tutorial
-cd my-project-name
+cardstack new my-card-name
+cd my-card-name
+cardstack play .
+> Your card is loaded into the Hub, preview it at
+> http://localhost:4200/?isolate=your-card/new
 ```
+Now you can follow the link and see the welcome message:
 
-The `--tutorial` option will install some UI components and a stylesheet for this tutorial, in addition to the regular Card SDK files.
+Your card contains files like:
 
-## Start the Hub
+ - components/isolated.hbs
+ - components/isolated.js
+ - components/isolated.css
+ - components/embedded.hbs
+ - components/embedded.js
+ - components/embedded.css
 
-The Hub is the environment where your Card will run.
-Make sure Docker is running by double-clicking on it.
-Then, in the terminal:
+All cards present in two different formats: *isolated* and *embedded*. The *isolated* format is the "full screen" format, the *embedded* format is small and intended to appear inside other cards.
 
-```sh
-cardstack run
-```
-
-Now you can visit `http://localhost:4200` and see the welcome message:
-
-IMAGE
+You can toggle between the two by clicking (the button FIXME).
 
 ## Add some static content to a Card
 
-The welcome message you saw is displayed on a Card. Open the file at `templates/default/isolated.hbs` and change the markup:
+We'll start by working on the isolated template.
+
+Open the file at `components/isolated.hbs` and change the markup:
 
 ```html
-<Tutorial::nav />
 <h1>My first card</h1>
 <p>Some text</p>
 ```
- 
+
 In your Card template, you can write regular HTML or Ember Handlebars.
-As you make changes, your page at `http://localhost:4200` will reload.
+As you make changes, your page at `http://localhost:4200` will reload. (It's not necessary to keep running `cardstack play`.)
 
-You should see a navbar UI component and your HTML markup:
+## Adding some dynamic content to a Card (UI is only editing instances)
 
-IMAGE
+ - tell the user how to edit the schema.js file directly
+ - have them put the `{{card.title}}` reference into the template
+ - now you see a editable field in the right edge
+ - if you fill it out, the right edge now shows an unsaved state
+ - when you save, we visually show that your new card instance goes *somewhere*. Probably into the bottom edge, because that's always available as a generic card browser.
+ - you can swap between instances using the bottom edge
+ - you can hit "New" and start with a blank instance.
+ - you can delete instances
+ - your instances are actually saved in ~/.cardstack/your-stuff-repo
 
-## Choose a data source
+---
 
-Next, we'll add some data persistence. In this tutorial, we'll create a form that saves results to a Cardstack-generated database.
+(getting to here first seems good)
 
-Run the following command to generate a Card Schema that uses the postgres plugin:
+---
 
-```sh
-cardstack generate schema  --postgres
-```
+## Adding some dynamic content to a Card (fancy version, UI is also editing definitions)
 
-You'll see a new Card Schema file, `filename.js`, which has some boilerplate in it to get you started:
+ - add the template reference to the content *first*: `{{card.title}}`
+ - shows a message in the right edge about unknown field title, with a button to create it
+ - when you create it you get to pick its field-type
+ - when you create it, we are writing out an updated schema.js file for you in the definition.
+ - now you see a editable field in the right edge
+ - if you fill it out, the right edge now shows an unsaved state
+ - when you save, we visually show that your new card instance goes *somewhere*. Probably into the bottom edge, because that's always available as a generic card browser.
 
-```js
-// show boilerplate configured to postgres
-```
+## Search for and integrate a third-party card with interesting features
 
-Add a formEntry, where we will store user inputs:
+ - use card embedding to synthesize a dashboard combining some of your own info and some of the third-party sourced info
 
-```js
-// show adding schema
-```
+## Create your second card and see that is works nicely with the first
 
-## Save some data using a Card
-
-Now, let's set up an `input` in the card and a submit button. First, we will create our form.
-
-```html
-<label for="my-input">
-    What is one of your favorite locations for photography?
-</label>
-
-<input type="text" id="my-input" value={{this.userEntry}}>
-
-<button>
-    Submit
-</button>
-```
-
-Next, we tell the button what to do when clicked. In your `path/to/card.js` file, let's write a function that we can attach to the button.
-
-```js
-@action
-submitLocation() {
-  // save this.userEntry to postgres
-}
-```
-
-Now, let's add this form action to the button we made in `path/to/card.hbs`:
-
-```html
-<button onclick={{action 'submitLocation'}}>
-    Submit
-</button>
-```
-
-Visit `http://localhost:4200` in your browser. When you click the button, an API request will save the entry to the database!
-
-## Display Card Data
-
-Once you have made some entries, it's time to display them in the app. Add the following to your `path/to/card.hbs`, below the button:
-
-```html
-<h1>Previous entries</h1>
-<ul>
-  {{#each content.formEntries as |entry|}}
-     <li>
-        {{entry}}
-     </li> 
-  {{/each}}
-</ul>
-
-```
-
-Visit `http://localhost:4200` to see your list of favorite locations.
-
-## Sharing Cards via Workflow
-
-TODO - show card-to-card interactions
+There's no separate "project" to work in, if you make a separate card, all your existing stuff is still visible and integrated.
 
 ## Deploy your app
 
 Cardstack projects can be deployed to any major cloud provider. In this tutorial, we'll show you how to deploy to Azure or Heroku. Since we didn't add authentication into this app yet, keep in mind that anyone can submit things through your form. To learn about authentication, see the "Learn more" section below.
 
-### Azure
+### Azure?
+### Heroku?
 
-Azure is a hosting service with broad international support.
+## Share your card
 
-If you don't have Azure already, set up an account following [these instructions](#todo).
+Get your card into the catalog that we searched earlier, so other people can build off it.
 
-Then, to deploy your Card to Heroku, use the following command:
-
-```sh
-cardstack deploy --to azure
-```
-
-### Heroku
-
-Heroku requires minimal configuration and it has a generous free tier that does not require a credit card to use.
-
-If you don't have Heroku already, set up an account following [these instructions](#todo).
-
-Then, to deploy your Card to Heroku, use the following command:
-
-```sh
-cardstack deploy --to heroku
-```
-
-When it's finished, your app's URL will be shown. Visit it to see your app live!
-
-## Share your card by publishing to npm:
-
-npm is one of the places where other developers look to discover open source cards that others have made. Would you like to share your card for others to use?
-
-Follow [these instructions](#todo) to set up your npm account for the first time. Fill out the `package.json` for your project to list yourself as the author, add the GitHub project link, and a short description.
-
-Then, submit your Card to npm:
-
-```sh
-npm publish ...
-```
-
-Visit [npmjs.com](https://npmjs.com) to see the listing for your Card!
+Publish to NPM?
+Register with The Card Catalog?
 
 ## Learn more
 
