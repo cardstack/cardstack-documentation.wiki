@@ -2,7 +2,7 @@ _Note, wiki articles are non authoritative, draft content. See the wiki [Home pa
 
 ## How to use this
 
-It is a forward-looking document that informs our next steps of development, and should not be used to build Cards until there is a release of the CLI and the publishing to [docs.cardstack.com](https://docs.cardstack.com/). Technical progress is tracked in Issues, if you would like to follow along with which part we're working on!
+This quickstart is a forward-looking design document that informs our next steps of development, and should not be used to build Cards until there is a release of the CLI and the publishing to [docs.cardstack.com](https://docs.cardstack.com/). The CLI does not yet work as described here. Technical progress is tracked in Issues, if you would like to follow along with which part we're working on next!
 
 ## Quickstart
 
