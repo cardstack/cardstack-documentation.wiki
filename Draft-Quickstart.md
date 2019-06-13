@@ -1,6 +1,8 @@
 _Note, wiki articles are non authoritative, draft content. See the wiki [Home page](https://github.com/cardstack/cardstack-documentation/wiki) for more details._
 
-This Quickstart isn't fully implemented yet. It is an example of the type of experience we could aim to deliver for new developers. When we are closer to having the CLI ready, this can go into a PR. Technical progress is tracked in Issues.
+## What this document is
+
+This Quickstart isn't fully implemented yet, and should not be used to build Cards until we do a release. It is a forward-looking document that informs our next steps of development. When we are closer to having the CLI ready, this can go into a PR and it will be published at [docs.cardstack.com](https://docs.cardstack.com/). Technical progress is tracked in Issues.
 
 ## Quickstart
 
