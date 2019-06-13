@@ -2,7 +2,7 @@ _Note, wiki articles are non authoritative, draft content. See the wiki [Home pa
 
 ## An important note
 
-This quickstart is a forward-looking design document that informs our next steps of development, and should not be used to build Cards yet. It does not work as-written currently. After there is a release of the CLI and the quickstart is published to [docs.cardstack.com](https://docs.cardstack.com/), that is the point where developers should give it a try. Technical progress is tracked in Issues, if you would like to follow along with which part we're working on next!
+This quickstart is a forward-looking design document that informs our next steps of development, and should not be used to build Cards yet. It does not work as-written currently. After there is a release of the CLI and the quickstart is published to [docs.cardstack.com](https://docs.cardstack.com/), that is the point where developers should give it a try, so stay tuned on Discord and Twitter for announcements. Technical progress is tracked in Issues, if you would like to follow along with which part we're working on next!
 
 The goal of this quickstart is to keep it as short and sweet as possible. The target audience is developers who are comfortable with command line tools. More documentation work is underway with detailed information, in a resources that we refer to as the Cardstack Guides. The Guides will have resources for both technical and non-technical audiences.
 
