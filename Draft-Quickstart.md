@@ -1,6 +1,6 @@
 _Note, wiki articles are non authoritative, draft content. See the wiki [Home page](https://github.com/cardstack/cardstack-documentation/wiki) for more details._
 
-This Quickstart doesn't work yet. It is an example of the type of experience we could aim to deliver for new developers. When we are closer to having the CLI ready, this can go into a PR.
+This Quickstart isn't fully implemented yet. It is an example of the type of experience we could aim to deliver for new developers. When we are closer to having the CLI ready, this can go into a PR. Technical progress is tracked in Issues.
 
 ## Quickstart
 
