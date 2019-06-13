@@ -1,8 +1,10 @@
 _Note, wiki articles are non authoritative, draft content. See the wiki [Home page](https://github.com/cardstack/cardstack-documentation/wiki) for more details._
 
-## How to use this
+## An important note
 
-This quickstart is a forward-looking design document that informs our next steps of development, and should not be used to build Cards until there is a release of the CLI and the publishing to [docs.cardstack.com](https://docs.cardstack.com/). The CLI does not yet work as described here. Technical progress is tracked in Issues, if you would like to follow along with which part we're working on next!
+This quickstart is a forward-looking design document that informs our next steps of development, and should not be used to build Cards yet. It does not work as-written currently. After there is a release of the CLI and the quickstart is published to [docs.cardstack.com](https://docs.cardstack.com/), that is the point where developers should give it a try. Technical progress is tracked in Issues, if you would like to follow along with which part we're working on next!
+
+The goal of this quickstart is to keep it as short and sweet as possible. The target audience is developers who are comfortable with command line tools. More documentation work is underway with detailed information, in a resources that we refer to as the Cardstack Guides. The Guides will have resources for both technical and non-technical audiences.
 
 ## Quickstart
 
