@@ -10,24 +10,37 @@ The goal of this quickstart is to keep it as short and sweet as possible. The ta
 
 Welcome to Cardstack! Follow these step-by-step instructions to make your own full-stack project using the Card SDK.
 The result will be an application that has lazy loading, code splitting, intelligent data caching, and some UI components to get you started.
-
 ## Installation
 
 First, you need the following installed on your Mac, Linux, or Windows computer:
 
-- [npm](https://www.npmjs.com/get-npm) or [yarn](https://yarnpkg.com/en/)
-- [Node.js](https://nodejs.org/en/) version 8 or higher
+- [git](https://git-scm.com/)
+- [npm](https://www.npmjs.com/get-npm) and [Node.js](https://nodejs.org/en/)
+- [yarn](https://yarnpkg.com/en/)
 - [Docker](https://www.docker.com/get-started) - a free container manager
+- [Ember CLI](https://cli.emberjs.com/release/)
 - Linux and Mac systems should also install [Watchman](https://facebook.github.io/watchman/)
-- If you are developing in a Windows environment, use [Bash](#todo) if you would like to be able to follow this tutorial exactly as written.
+- If you are developing in a Windows environment, use [Bash](https://docs.microsoft.com/en-us/windows/wsl/install-win10) if you would like to be able to follow this tutorial exactly as written.
+- It is optional, but recommended, to install the [Ember Inspector](https://guides.emberjs.com/release/ember-inspector/) for debugging your front end work.
 
-Then, install [the Cardstack CLI](#todo):
+Developers should be familiar with JavaScript, HTML, and git in order to follow
+along with these Guides.
+
+Then, install the Cardstack CLI:
+
+Future:
 
 ```bash
 npm install -g @cardstack/cli
 ```
 
-If you're new to tools like npm, watch [this video](#todo) to see someone setting up their Cardstack developer environment.
+Current:
+```bash
+git clone https://github.com/cardstack/cardstack.git
+cd cardstack
+yarn install
+alias cardstack='node ~/<path to cardstack repo>/cardstack/packages/cli/bin/cardstack.js'
+```
 
 ## Start up the backend services
 
@@ -35,9 +48,11 @@ If you're new to tools like npm, watch [this video](#todo) to see someone settin
 
 This will ensure that the supporting Docker services are running and then start the Cardstack Hub (the standardized backend/server that supports all cards). You only need to run this one time to support all local card development, no matter how many card projects you are working on.
 
-## Create and run your first card
+## Create a Card
 
 The Cardstack CLI creates the files you will need:
+
+Future:
 
 ```sh
 cardstack new my-card-name
@@ -50,16 +65,21 @@ Now you can follow the link and see the welcome message:
 
 Your card contains files like:
 
- - components/isolated.hbs
- - components/isolated.js
- - components/isolated.css
- - components/embedded.hbs
- - components/embedded.js
- - components/embedded.css
+ - `components/isolated.hbs`
+ - `components/isolated.js`
+ - `components/isolated.css`
+ - `components/embedded.hbs`
+ - `components/embedded.js`
+ - `components/embedded.css`
 
 All cards present in two different formats: *isolated* and *embedded*. The *isolated* format is the "full screen" format, the *embedded* format is small and intended to appear inside other cards.
 
-You can toggle between the two by clicking (the button FIXME).
+Current:
+```
+cardstack new my-card-name
+```
+
+This will generate the files. `cardstack play` is a work in progress. Everything after this point describes the work plan.
 
 ## Add some static content to a Card
 
