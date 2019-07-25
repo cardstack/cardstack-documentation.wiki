@@ -148,3 +148,7 @@ Register with The Card Catalog?
 ## Learn more
 
 This is just the beginning of what the Card SDK can do. Follow the Cardstack [Tutorial](#todo) and [Guides](#todo) to add features like authentication, routing, integrating with other data sources, caching, and more!
+
+# V3
+
+- adopting a card via UI? a bottom-edge card browser
