@@ -1,4 +1,4 @@
-This is non-authoritative content that may describe features that are not yet released/built.
+This is non-authoritative content that describes features that are not yet released/built.
 
 # Deploying a new Cardstack Hub
 
